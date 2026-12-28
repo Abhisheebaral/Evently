@@ -6,7 +6,7 @@ class TasksPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('Tasks Page', style: TextStyle(fontSize: 24)),
+      child: Text('Tasks Page'),
     );
   }
 }
