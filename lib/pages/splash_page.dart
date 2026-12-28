@@ -1,18 +1,29 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-class SplashPage extends StatelessWidget {
+class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
     // after 3 seconds, go to onboarding
     Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/onboarding');
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0E2B20),
+      backgroundColor: colors.primary,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -23,36 +34,37 @@ class SplashPage extends StatelessWidget {
               height: 130,
               decoration: BoxDecoration(
                 color: Colors.white10,
-                border: Border.all(color: const Color(0xFFD5A056)),
+                border: Border.all(color: colors.secondary),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(50),
                   bottom: Radius.circular(16),
                 ),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.celebration_outlined,
-                color: Color(0xFFD5A056),
+                color: colors.secondary,
                 size: 46,
               ),
             ),
             const SizedBox(height: 24),
-            Text(
+            const Text(
               'Evently',
-              style: GoogleFonts.playfairDisplay(
+              style: TextStyle(
                 fontSize: 46,
+                fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
             Text(
               'Celebrate every moment.',
-              style: GoogleFonts.playfairDisplay(
+              style: TextStyle(
                 fontSize: 17,
-                color: const Color(0xFFD5A056),
+                color: colors.secondary,
                 fontStyle: FontStyle.italic,
               ),
             ),
             const SizedBox(height: 48),
-            const CircularProgressIndicator(color: Color(0xFFD5A056)),
+            CircularProgressIndicator(color: colors.secondary),
           ],
         ),
       ),
