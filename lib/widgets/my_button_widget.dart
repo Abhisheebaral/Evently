@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 class MyButtonWidget extends StatelessWidget {
-  const new({
+  const MyButtonWidget({
     super.key,
     required this.text,
     required this.onPressed,
-    this.color = const Color(0xFF11291D),
-    this.textColor = Colors.white,
+    this.color,
+    this.textColor,
     this.borderColor,
   });
 
   final String text;
   final VoidCallback? onPressed;
-  final Color color;
-  final Color textColor;
+  final Color? color; 
+  final Color? textColor;
   final Color? borderColor;
 
   @override
@@ -25,12 +25,7 @@ class MyButtonWidget extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           foregroundColor: textColor,
-          elevation: 0,
-          side: BorderSide(color: borderColor ?? color),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
+          side: borderColor == null ? null : BorderSide(color: borderColor!),
         ),
         onPressed: onPressed,
         child: Text(text),

@@ -1,9 +1,10 @@
+import 'package:evently/pages/dashboard_page.dart';
+import 'package:evently/pages/login_page.dart';
+import 'package:evently/pages/onboarding_page.dart';
+import 'package:evently/pages/registration_page.dart';
+import 'package:evently/pages/splash_page.dart';
+import 'package:evently/themes/theme_data.dart';
 import 'package:material_ui/material_ui.dart';
-import 'pages/splash_page.dart';
-import 'pages/onboarding_page.dart';
-import 'pages/login_page.dart';
-import 'pages/registration_page.dart';
-import 'pages/dashboard_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,8 +13,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // names of all the screens
+
       initialRoute: '/',
+      theme: getApplicationTheme(),
+
       routes: {
         '/': (context) => const SplashPage(),
         '/onboarding': (context) => const OnboardingPage(),

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class MyTextFormFieldWidget extends StatelessWidget {
-  const new({
+  const MyTextFormFieldWidget({
     super.key,
     required this.controller,
     required this.labelText,
@@ -11,6 +11,7 @@ class MyTextFormFieldWidget extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.prefixIcon,
     this.suffixIcon,
+    this.validator,
   });
 
   final TextEditingController controller;
@@ -21,14 +22,10 @@ class MyTextFormFieldWidget extends StatelessWidget {
   final TextInputType keyboardType;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final String? Function(String?)? validator; // for extra checks
 
   @override
   Widget build(BuildContext context) {
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30),
-      borderSide: const BorderSide(color: Color(0xFFE5DED0)),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -42,23 +39,17 @@ class MyTextFormFieldWidget extends StatelessWidget {
           obscureText: isObscure,
           keyboardType: keyboardType,
           decoration: InputDecoration(
-            filled: true,
-            fillColor: const Color(0xFFF7F4ED),
             hintText: hintText,
-            hintStyle: const TextStyle(color: Colors.black45),
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
-            enabledBorder: border,
-            focusedBorder: border,
-            errorBorder: border,
-            focusedErrorBorder: border,
           ),
-          validator: (value) {
-            if (value == null || value.isEmpty) {
-              return errorText;
-            }
-            return null;
-          },
+          validator: validator ??
+              (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return errorText;
+                }
+                return null;
+              },
         ),
       ],
     );
