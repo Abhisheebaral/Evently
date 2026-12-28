@@ -16,8 +16,6 @@ class _LoginPageState extends State<LoginPage> {
 
   bool hidePassword = true;
 
-  final _gap = const SizedBox(height: 20);
-
   // key
   final _globalKey = GlobalKey<FormState>();
 
@@ -45,16 +43,14 @@ class _LoginPageState extends State<LoginPage> {
             // green top part
             Container(
               color: colors.primary,
-              padding: const EdgeInsets.fromLTRB(20, 12, 14, 18),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
               child: Column(
                 children: [
+                  // back arrow and app name
                   Row(
                     children: [
                       IconButton(
                         onPressed: () => Navigator.maybePop(context),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.white10,
-                        ),
                         icon: const Icon(Icons.arrow_back, color: Colors.white),
                       ),
                       const Expanded(
@@ -62,7 +58,7 @@ class _LoginPageState extends State<LoginPage> {
                           'Evently',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 27,
+                            fontSize: 26,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
@@ -72,6 +68,7 @@ class _LoginPageState extends State<LoginPage> {
                     ],
                   ),
                   const SizedBox(height: 24),
+                  // title and photo
                   Row(
                     children: [
                       Expanded(
@@ -83,15 +80,13 @@ class _LoginPageState extends State<LoginPage> {
                               style: TextStyle(
                                 fontSize: 12,
                                 color: colors.secondary,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 2,
                               ),
                             ),
-                            const SizedBox(height: 12),
-                            Text(
+                            const SizedBox(height: 8),
+                            const Text(
                               'Log in to your\nevents',
-                              style: const TextStyle(
-                                fontSize: 32,
+                              style: TextStyle(
+                                fontSize: 28,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                               ),
@@ -99,20 +94,15 @@ class _LoginPageState extends State<LoginPage> {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      // arch shaped photo
-                      Container(
-                        width: 100,
-                        height: 140,
-                        decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(50),
-                          ),
-                          border: Border.all(color: colors.secondary),
-                          image: DecorationImage(
-                            image: AssetImage('assets/images/download.jpeg'),
-                            fit: BoxFit.cover,
-                          ),
+                      ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(50),
+                        ),
+                        child: Image.asset(
+                          'assets/images/download.jpeg',
+                          width: 100,
+                          height: 130,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ],
@@ -121,99 +111,67 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
 
-            // green behind the top of the card
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [colors.primary, colors.surface],
-                  stops: const [0.07, 0.07],
-                ),
-              ),
-              // white card
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Form(
-                  key: _globalKey,
-                  child: Column(
-                    children: [
-                      MyTextFormFieldWidget(
-                        controller: emailController,
-                        labelText: 'Email',
-                        hintText: 'you@example.com',
-                        errorText: 'Please enter email',
-                        keyboardType: TextInputType.emailAddress,
-                        validator: (value) {
-                          if (value == null || !value.contains('@')) {
-                            return 'Please enter a valid email';
-                          }
-                          return null;
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Form(
+                key: _globalKey,
+                child: Column(
+                  children: [
+                    MyTextFormFieldWidget(
+                      controller: emailController,
+                      labelText: 'Email',
+                      hintText: 'you@example.com',
+                      errorText: 'Please enter email',
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                    const SizedBox(height: 16),
+                    MyTextFormFieldWidget(
+                      controller: passwordController,
+                      labelText: 'Password',
+                      errorText: 'Please enter password',
+                      isObscure: hidePassword,
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            hidePassword = !hidePassword;
+                          });
                         },
+                        icon: Icon(
+                          hidePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
                       ),
-                      _gap,
-                      MyTextFormFieldWidget(
-                        controller: passwordController,
-                        labelText: 'Password',
-                        errorText: 'Please enter password',
-                        isObscure: hidePassword,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              hidePassword = !hidePassword;
-                            });
-                          },
-                          icon: Icon(
-                            hidePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
+                    ),
+                    const SizedBox(height: 16),
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        'Forgot password?',
+                        style: TextStyle(color: Color(0xFFC4683C)),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    MyButtonWidget(text: 'Log in', onPressed: login),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text('New to Evently?'),
+                        TextButton(
+                          onPressed: () =>
+                              Navigator.pushNamed(context, '/signup'),
+                              child: const Text(
+                            'Create an account',
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
-                      ),
-                      _gap,
-                      const Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          'Forgot password?',
-                          style: TextStyle(color: Color(0xFFC4683C)),
-                        ),
-                      ),
-                      _gap,
-                      MyButtonWidget(text: 'Log in', onPressed: login),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // bottom link
-            TextButton(
-              onPressed: () => Navigator.pushNamed(context, '/signup'),
-              child: Text.rich(
-                TextSpan(
-                  text: 'New to Evently? ',
-                  style: const TextStyle(color: Colors.black54),
-                  children: [
-                    TextSpan(
-                      text: 'Create an account',
-                      style: TextStyle(
-                        color: colors.primary,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.underline,
-                      ),
+                      ],
                     ),
                   ],
                 ),
-                textAlign: TextAlign.center,
               ),
             ),
-            const SizedBox(height: 30),
           ],
         ),
       ),

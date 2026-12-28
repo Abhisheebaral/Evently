@@ -28,23 +28,11 @@ class _SplashPageState extends State<SplashPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // arch shaped logo
-            Container(
-              width: 100,
-              height: 130,
-              decoration: BoxDecoration(
-                color: Colors.white10,
-                border: Border.all(color: colors.secondary),
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(50),
-                  bottom: Radius.circular(16),
-                ),
-              ),
-              child: Icon(
-                Icons.celebration_outlined,
-                color: colors.secondary,
-                size: 46,
-              ),
+            // logo
+            Icon(
+              Icons.celebration_outlined,
+              color: colors.secondary,
+              size: 80,
             ),
             const SizedBox(height: 24),
             const Text(
